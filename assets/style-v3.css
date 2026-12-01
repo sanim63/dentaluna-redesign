@@ -1,0 +1,172 @@
+/* ==========================================================================
+   v2 layout — Stellar-class structure for dentaluna.my
+   Copy, offers and prices are untouched. Every new block reuses existing
+   content; nothing is invented.
+   ========================================================================== */
+
+/* ---- 1. Hero: arch photo + floating rating chip + video-style framing ---- */
+.hero-in{align-items:center}
+.hero-art .frame{
+  border-radius:260px 260px 22px 22px;
+  overflow:hidden;
+  border:1px solid rgba(201,162,75,.45);
+  box-shadow:0 40px 80px -50px rgba(11,79,75,.75);
+}
+.hero-art .frame img{aspect-ratio:4/4.6;object-fit:cover;width:100%}
+.hero-chip{
+  position:absolute;left:14px;bottom:14px;z-index:3;
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+  border:1px solid rgba(201,162,75,.5);border-radius:999px;
+  padding:8px 14px;font-size:.78rem;font-weight:600;color:var(--ink);
+  box-shadow:0 12px 24px -18px rgba(18,33,29,.6);
+}
+.hero-chip b{font-weight:700}
+.hero-chip svg{width:15px;height:15px;color:var(--gold-d);flex:0 0 15px}
+
+/* ---- 2. Trust strip: one horizontal card row, not a plain list ---- */
+.trust{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  margin:24px 0 0;padding:0;list-style:none;
+}
+.trust li{
+  background:#fff;border:1px solid rgba(18,33,29,.1);border-radius:16px;
+  padding:13px 14px;font-size:.8rem;line-height:1.35;color:var(--muted);
+  display:flex;gap:9px;align-items:flex-start;
+  box-shadow:0 1px 0 rgba(18,33,29,.04);
+}
+.trust li::before{
+  content:"";width:7px;height:7px;flex:0 0 7px;margin-top:.4em;
+  border:1px solid var(--gold);transform:rotate(45deg);
+}
+@media (max-width:760px){.trust{grid-template-columns:1fr}}
+
+/* ---- 3. Offers: image-led cards with a kicker and a pinned price ---- */
+.offer{
+  padding:0 0 24px !important;
+  overflow:visible;
+}
+.offer-media{
+  position:relative;display:block;aspect-ratio:16/10;overflow:hidden;
+  border-radius:20px 20px 0 0;background:var(--cream-2);
+}
+.offer-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.offer:hover .offer-media img{transform:scale(1.04)}
+.offer-body{padding:22px 24px 0;display:flex;flex-direction:column;flex:1}
+.offer::before{display:none}
+.offer h3{font-size:1.5rem;line-height:1.15;margin:.15em 0 .1em}
+.offer .price{margin:10px 0 2px;font-size:2.5rem}
+.offer .np{font-size:.82rem}
+.offer .offer-note{
+  font-size:.8rem;color:var(--muted);margin:0 0 14px;
+}
+.offer ul{margin:0 0 18px}
+.offer .btn{margin-top:auto}
+
+/* ---- 4. Recognition strip: "as featured in" style logo row ---- */
+.sd-recog{
+  border-top:1px solid rgba(18,33,29,.1);border-bottom:1px solid rgba(18,33,29,.1);
+  padding:22px 0;margin-top:clamp(32px,5vw,56px);
+}
+.sd-recog p{
+  margin:0 0 12px;font-size:.68rem;font-weight:700;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--muted);
+}
+.sd-recog ul{
+  list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;
+  gap:10px 14px;align-items:center;
+}
+.sd-recog li{
+  border:1px solid rgba(18,33,29,.1);border-radius:999px;
+  padding:8px 15px;font-size:.8rem;font-weight:600;color:var(--teal-d);
+  background:#fff;display:inline-flex;align-items:center;gap:8px;
+}
+.sd-recog li svg{width:15px;height:15px;color:var(--gold-d)}
+
+/* ---- 5. Steps / process row (three numbered cards) ---- */
+.sd-steps{
+  list-style:none;margin:26px 0 0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.sd-steps li{
+  background:#fff;border:1px solid rgba(18,33,29,.1);border-radius:18px;
+  padding:18px 18px 20px;position:relative;
+  box-shadow:0 1px 0 rgba(18,33,29,.04);
+}
+.sd-steps .n{
+  font-family:var(--serif);font-size:1.9rem;line-height:1;color:var(--gold);
+  display:block;margin-bottom:8px;
+}
+.sd-steps b{display:block;font-size:.95rem;margin-bottom:4px}
+.sd-steps span.s{font-size:.82rem;color:var(--muted);line-height:1.45}
+@media (max-width:760px){.sd-steps{grid-template-columns:1fr}}
+
+/* ---- 6. Clinic strip: facts with icons, two-up ---- */
+.sd-clinics{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;
+}
+.sd-clinic{
+  background:#fff;border:1px solid rgba(18,33,29,.1);border-radius:20px;
+  overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 1px 0 rgba(18,33,29,.04);
+}
+.sd-clinic figure{margin:0;aspect-ratio:16/11;overflow:hidden;background:var(--cream-2)}
+.sd-clinic img{width:100%;height:100%;object-fit:cover}
+.sd-clinic .b{padding:20px}
+.sd-clinic h3{margin:0 0 10px;font-size:1.25rem}
+.sd-clinic ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sd-clinic li{display:flex;gap:9px;font-size:.85rem;color:var(--muted);line-height:1.4}
+.sd-clinic li svg{width:16px;height:16px;flex:0 0 16px;color:var(--gold-d);margin-top:2px}
+@media (max-width:760px){.sd-clinics{grid-template-columns:1fr}}
+
+/* ---- 7. Photo band: three-up gallery tiles on the cream ground ---- */
+.gallery-in{align-items:stretch}
+.gallery figcaption{
+  background:linear-gradient(0deg,rgba(11,26,23,.72),transparent 60%);
+  color:#fff;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:700;padding:16px 14px 12px;
+}
+
+/* ---- 8. Closing CTA band: full-bleed teal, two actions ---- */
+.sd-ctaband{
+  background:var(--teal-d);color:#EAF3F0;
+  padding-block:clamp(44px,7vw,76px);margin-top:clamp(40px,6vw,64px);
+}
+.sd-ctaband h2{color:#fff;margin:0 0 10px}
+.sd-ctaband p{color:rgba(234,243,240,.8);max-width:52ch;margin:0 0 22px}
+.sd-ctaband .sd-actions{display:flex;flex-wrap:wrap;gap:10px}
+.sd-ctaband .btn--gold{background:var(--gold);color:#231A06}
+.sd-ctaband .btn--outline{
+  border:1px solid rgba(255,255,255,.5);color:#fff;background:transparent;
+}
+.sd-ctaband .btn--outline:hover{background:#fff;color:var(--teal-d)}
+
+/* ---- 9. Sticky mobile booking bar (only under 760px) ---- */
+.sd-mbar{display:none}
+@media (max-width:760px){
+  .sd-mbar{
+    display:flex;gap:8px;position:fixed;left:10px;right:10px;
+    bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+    border:1px solid rgba(18,33,29,.12);border-radius:999px;padding:7px;
+    box-shadow:0 20px 40px -22px rgba(18,33,29,.5);
+  }
+  .sd-mbar .btn{flex:1;min-height:46px;padding:10px 14px;font-size:.85rem}
+  body{padding-bottom:74px}
+}
+
+/* ---- 10. Type scale nudges so the page reads editorial, not corporate ---- */
+h1{font-size:clamp(2.6rem,6.4vw,4.1rem);line-height:1.02;letter-spacing:-.015em}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.08}
+.lede{font-size:clamp(1rem,1.2vw,1.1rem);line-height:1.62}
+.section-head{align-items:flex-end}
+.eyebrow{letter-spacing:.26em}
+
+@media (prefers-reduced-motion:reduce){
+  .offer:hover .offer-media img{transform:none}
+}
+
+/* keep the hours range from splitting at the en dash */
+.trust li:nth-child(2){font-variant-numeric:tabular-nums}
+.trust li:nth-child(2){white-space:normal}
+.trust li:nth-child(2)::before{margin-top:.45em}

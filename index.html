@@ -310,10 +310,11 @@ body:has(.website-chat[open]){overflow:hidden}
 }
 </style>
 <link rel="stylesheet" href="assets/style-v2.css">
+<link rel="stylesheet" href="assets/style-v3.css">
 <meta name="robots" content="noindex">
 </head>
 <body>
-<div style="background:#0F6E6A;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 14px">Preview only — restyle v2 (tabs, cards, buttons). Not the live site.</div>
+<div style="background:#0F6E6A;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 14px">Preview only — v3 restyle. Not the live site.</div>
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -398,6 +399,7 @@ body:has(.website-chat[open]){overflow:hidden}
         <div class="ring" aria-hidden="true"></div>
         <div class="frame">
           <img src="assets/reception.webp" alt="Reception area at Klinik Pergigian Dentaluna, Sungai Besi" width="1600" height="1200" fetchpriority="high" decoding="async">
+          <span class="hero-chip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg><b>5-star rated</b> on Google</span>
         </div>
         <svg class="spark" viewBox="0 0 120 120" fill="none" aria-hidden="true">
           <g stroke="#C9A24B" stroke-width="1.2"><circle cx="60" cy="60" r="42"/><circle cx="60" cy="60" r="22"/></g>
@@ -405,6 +407,19 @@ body:has(.website-chat[open]){overflow:hidden}
         </svg>
         <p class="art-note">Reception · Sungai Besi</p>
       </div>
+    </div>
+  </section>
+
+  <section class="sd-recog" aria-label="What the clinic offers at a glance">
+    <div class="wrap">
+      <p>Why patients come back</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 7v5l3 3"/><circle cx="12" cy="12" r="9"/></svg>Open every day · 10am–10pm weekdays</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.7 16.7l-4.2 4.2a2 2 0 0 1 -2.8 0l-4.3 -4.2a8 8 0 1 1 11.3 0z"/></svg>5 minutes from MRT Sungai Besi</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Panel &amp; corporate claims</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Reserved patient parking</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h4l2 6 4-14 2 8h6"/></svg>3D CBCT &amp; dental X-ray on site</li>
+      </ul>
     </div>
   </section>
   <section class="offers" id="offers">
@@ -419,6 +434,8 @@ body:has(.website-chat[open]){overflow:hidden}
       </div>
       <div class="offer-grid">
         <article class="offer">
+          <div class="offer-media"><img src="assets/reception.webp" alt="" loading="lazy" decoding="async" width="800" height="500"></div>
+      <div class="offer-body">
           <span class="flag">Best seller</span>
           <h3>Painless Airflow + Scaling</h3>
           <p class="price">RM229 <small>only</small></p>
@@ -428,10 +445,13 @@ body:has(.website-chat[open]){overflow:hidden}
             <li>Scaling included</li>
             <li>Add-on whitening +RM169</li>
             <li>Add-on deep scaling &amp; stain removal +RM100</li>
-          </ul>
+          </ul>        
           <a class="btn btn--gold" href="https://wa.me/60146606010?text=Hi%20Dentaluna%2C%20saya%20nak%20book%20Airflow%20%2B%20Scaling%20RM229">Book Airflow — RM229</a>
+</div>
         </article>
         <article class="offer">
+                <div class="offer-media"><img src="assets/refreshments.webp" alt="" loading="lazy" decoding="async" width="800" height="500"></div>
+      <div class="offer-body">
           <h3>Professional Whitening</h3>
           <p class="price">RM1,199 <small>only</small></p>
           <p class="np">Normal price RM1,499</p>
@@ -439,10 +459,13 @@ body:has(.website-chat[open]){overflow:hidden}
             <li>3-cycle pro-whitening</li>
             <li>Pearly white teeth for your smile</li>
             <li>Ansuran bulanan available (Atome, Shopee Pay Later)</li>
-          </ul>
+          </ul>        
           <a class="btn btn--gold" href="https://wa.me/60146606010?text=Hi%20Dentaluna%2C%20saya%20nak%20tanya%20Professional%20Whitening%20RM1199">Book whitening — RM1,199</a>
+</div>
         </article>
         <article class="offer">
+                <div class="offer-media"><img src="assets/kids-corner.webp" alt="" loading="lazy" decoding="async" width="800" height="500"></div>
+      <div class="offer-body">
           <h3>Composite Filling</h3>
           <p class="price">RM150 <small>ke atas</small></p>
           <p class="np np--note">Tooth-coloured, single visit</p>
@@ -450,13 +473,20 @@ body:has(.website-chat[open]){overflow:hidden}
             <li>Composite tooth filling</li>
             <li>Beli 3 dapat RM60 diskaun*</li>
             <li>Final price confirmed after examination</li>
-          </ul>
+          </ul>        
           <a class="btn btn--gold" href="https://wa.me/60146606010?text=Hi%20Dentaluna%2C%20saya%20nak%20tanya%20pasal%20tampalan%20komposit%20RM150">Book a filling — RM150</a>
+</div>
         </article>
       </div>
       <p class="fineprint">*T&amp;C applied · Limited time offer · Harga istimewa 1 Nov – 31 Dis 2026 · Airflow discount and add-on pricing follow the clinic's year-end poster.</p>
     </div>
-  </section>
+  
+      <ol class="sd-steps">
+        <li><span class="n">01</span><b>Message on WhatsApp</b><span class="s">Tell us which offer you want and when you can come. We reply with the available slots.</span></li>
+        <li><span class="n">02</span><b>We confirm the price</b><span class="s">Every price is confirmed before treatment starts — no surprises at the counter.</span></li>
+        <li><span class="n">03</span><b>Come in, five minutes from MRT</b><span class="s">Walk in on the day. Reserved patient parking is available at the clinic.</span></li>
+      </ol>
+</section>
 
   <section class="care" id="treatments">
     <svg class="batik batik-side" viewBox="0 0 300 260" aria-hidden="true"><use href="#batik-motif"/></svg>
@@ -511,14 +541,7 @@ body:has(.website-chat[open]){overflow:hidden}
           </div>
         </div>
       </div>
-      <div class="xray">
-        <div>
-          <strong>X-ray</strong>
-          <p>Diagnostic imaging available &mdash; dental X-rays, including 3D CBCT and lateral ceph imaging, are available when clinically indicated for precise treatment planning.</p>
-        </div>
-        <p class="xray__cta"><a class="link" href="https://wa.me/60146606010?text=Hi%20Dentaluna%2C%20saya%20nak%20tanya%20pasal%20X-ray%20dan%20imaging">Ask about imaging</a></p>
-      </div>
-    </div>
+          </div>
   </section>
   <section class="panels" id="panels">
     <div class="wrap">
@@ -549,6 +572,40 @@ body:has(.website-chat[open]){overflow:hidden}
         </article>
       </div>
       <p class="fineprint">Senarai panel disemak November 2026. Bawa kad panel, guarantee letter atau surat kelulusan majikan. Panel korporat &amp; syarikat diuruskan atas permintaan.</p>
+    </div>
+  </section>
+
+  <section class="sd-sec" aria-label="Where to find us">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Come say hello</p>
+          <h2>One clinic, easy to reach</h2>
+        </div>
+        <p>Klinik Pergigian Dentaluna is in Sungai Besi, Kuala Lumpur — about five minutes on foot from MRT Sungai Besi, opposite De Gift House and KawanMu.</p>
+      </div>
+      <div class="sd-clinics">
+        <article class="sd-clinic">
+          <figure><img src="assets/waiting-area.webp" alt="Waiting area at Klinik Pergigian Dentaluna" loading="lazy" decoding="async" width="980" height="1307"></figure>
+          <div class="b">
+            <h3>Klinik Pergigian Dentaluna</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.7 16.7l-4.2 4.2a2 2 0 0 1 -2.8 0l-4.3 -4.2a8 8 0 1 1 11.3 0z"/></svg>22-G, Jalan Tasik Utama 10, Taman Tasik Damai, Sungai Besi, 57000 Kuala Lumpur</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>014-660 6010</li>
+            </ul>
+          </div>
+        </article>
+        <article class="sd-clinic">
+          <figure><img src="assets/kids-corner.webp" alt="Dedicated corner for younger patients" loading="lazy" decoding="async" width="980" height="1307"></figure>
+          <div class="b">
+            <h3>Opening hours</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Monday to Friday, 10am–10pm</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Saturday and Sunday, 10am–6pm</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -641,6 +698,17 @@ body:has(.website-chat[open]){overflow:hidden}
   </section>
 </main>
 
+
+  <section class="sd-ctaband">
+    <div class="wrap">
+      <h2>Your next smile starts in Sungai Besi</h2>
+      <p>Year End Special runs until 31 December 2026. Message us and we confirm the slot and the final price before anything begins.</p>
+      <div class="sd-actions">
+        <a class="btn btn--gold" href="https://wa.me/60146606010?text=Hi%20Dentaluna%2C%20saya%20nak%20book%20appointment">Book on WhatsApp</a>
+        <a class="btn btn--outline" href="https://maps.app.goo.gl/N73F8VKCuY2fE8RJ6" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </section>
 <footer class="site-footer">
   <svg class="batik batik-side" viewBox="0 0 300 260" aria-hidden="true"><use href="#batik-motif"/></svg>
   <div class="wrap footer-in">
@@ -822,5 +890,10 @@ body:has(.website-chat[open]){overflow:hidden}
     for (var i = 0; i < els.length; i++) { els[i].classList.add('rv'); io.observe(els[i]); }
   })();
 </script>
+
+  <div class="sd-mbar" aria-label="Quick booking">
+    <a class="btn btn--teal" href="https://wa.me/60146606010?text=Hi%20Dentaluna%2C%20saya%20nak%20book%20appointment">Book on WhatsApp</a>
+    <a class="btn btn--ghost" href="#offers">See offers</a>
+  </div>
 </body>
 </html>
