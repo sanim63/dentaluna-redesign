@@ -1,0 +1,109 @@
+/* ==========================================================================
+   v2 visual layer — Stellar-style polish for dentaluna.my
+   Additive only: nothing here removes or renames an existing rule.
+   Colours, copy and prices stay exactly as the site has them.
+   ========================================================================== */
+
+:root{
+  --sd-line:rgba(18,33,29,.12);
+  --sd-card:#FFFFFF;
+  --sd-gold-l:#C9A24B;
+}
+
+/* --- shared radius / surface language ----------------------------------- */
+.offer,.panel-card,.care-col,.faq-list,figure.hero-art{}
+
+/* Editorial cards get soft corners and a cream→white lift, like the
+   reference site's treatment cards. */
+.offer{
+  border-radius:20px;border-top-width:1px;
+  box-shadow:0 1px 0 var(--sd-line),0 18px 40px -34px rgba(11,79,75,.5);
+  background:#fff;
+}
+/* the badge sits ON the card's top edge: no overflow:hidden here or it gets sliced in half */
+.offer .flag{
+  position:absolute;top:0;right:22px;transform:translateY(-50%);z-index:2;
+  background:var(--gold);color:#231A06;border-radius:999px;
+  padding:4px 12px;font-size:.66rem;letter-spacing:.14em;
+  box-shadow:0 2px 6px -2px rgba(35,26,6,.35);
+}
+.panel-card{border-radius:18px;border-top-width:1px;box-shadow:0 1px 0 var(--sd-line)}
+.panel-card--cta{box-shadow:0 1px 0 var(--sd-line),0 18px 40px -34px rgba(11,79,75,.45)}
+.care-col{background:#fff;border:1px solid var(--sd-line);border-radius:20px;padding:26px 24px;box-shadow:0 1px 0 var(--sd-line)}
+.gallery figure{border-radius:18px}
+.gallery figure:first-child{border-radius:22px}
+.faq-list{border-top:0;border:1px solid var(--sd-line);border-radius:20px;background:#fff;overflow:hidden;padding:0 22px}
+
+/* --- buttons: pill with a light sweep on hover ---------------------------- */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.55) 45%,transparent 70%);
+  transform:translateX(-120%);transition:transform .65s ease;
+}
+.btn:hover::after{transform:translateX(120%)}
+@media (prefers-reduced-motion:reduce){.btn::after{display:none}}
+.btn--gold{box-shadow:0 10px 22px -14px rgba(138,106,38,.85)}
+.btn--gold:hover{box-shadow:0 16px 30px -16px rgba(138,106,38,.9)}
+
+/* --- treatment tabs (mirrors the reference site's radio-tab pattern) ----- */
+.tabs{
+  display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;
+}
+.tabs>input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.tabs>label{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:999px;cursor:pointer;
+  background:#fff;border:1px solid var(--sd-line);
+  font-size:.86rem;font-weight:600;color:var(--ink);
+  transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+.tabs>label span{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;border-radius:999px;
+  background:var(--cream-2);color:var(--gold-d);
+  font-size:.7rem;font-weight:700;
+}
+.tabs>label:hover{transform:translateY(-1px);border-color:var(--gold-l)}
+.tabs>input:checked+label{background:var(--teal);border-color:var(--teal);color:#fff}
+.tabs>input:checked+label span{background:rgba(255,255,255,.18);color:#fff}
+.tabs>input:focus-visible+label{outline:2px solid var(--gold-d);outline-offset:3px}
+.tabs__panel{display:none}
+@media (min-width:621px){.tabs>.tabs__panel{flex:1 0 100%}}
+.tabs #tab-everyday:checked~#panel-everyday,
+.tabs #tab-restore:checked~#panel-restore,
+.tabs #tab-smile:checked~#panel-smile,
+.tabs #tab-xray:checked~#panel-xray{display:block;animation:sdFade .22s ease}
+@keyframes sdFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.tabs__panel .care-col{border:0;box-shadow:none;background:transparent;padding:2px 0 0}
+.tabs__panel .care-col ul{grid-template-columns:repeat(2,1fr);gap:0 22px}
+@media (max-width:620px){.tabs__panel .care-col ul{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tabs__panel{animation:none!important}}
+
+/* --- section reveal (JS adds .rv; without JS everything stays visible) -- */
+.sd-js .rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.sd-js .rv.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .sd-js .rv{opacity:1;transform:none;transition:none}
+}
+
+/* --- mobile: pills scroll sideways; the panel is an overlay, never clipped -- */
+@media (max-width:620px){
+  /* The scroller stays a plain row. Every panel is position:absolute on top of the row below,
+     so overflow-x cannot clip it, and it cannot stretch the pills to its own height.
+     One fixed min-height means switching tabs never shifts the page. */
+  .tabs{position:relative;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+        margin-left:-16px;margin-right:-16px;padding:0 16px 0;min-height:calc(45px + 16px + 372px)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs>label{flex:0 0 auto;align-self:flex-start;white-space:nowrap}
+  /* spacer after the last pill, so it can scroll clear of the right edge */
+  .tabs::after{content:"";flex:0 0 16px}
+  .tabs>.tabs__panel{position:absolute;top:calc(100% - 372px + 16px);left:16px;right:16px;
+        flex:none;white-space:normal;margin:0}
+  .offer .flag{right:16px;font-size:.62rem}
+}
+
+/* --- X-ray strip gains an in-context CTA (the X-ray panel links here) ---- */
+.xray{flex-wrap:wrap;align-items:center;border-radius:0 14px 14px 0}
+.xray__cta{margin:0 0 0 auto}
+@media (max-width:620px){.xray__cta{margin:10px 0 0;flex:1 0 100%}}
